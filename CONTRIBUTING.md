@@ -14,7 +14,7 @@ report security problems privately instead — see [SECURITY.md](SECURITY.md).
 
 ## Building and running
 
-The [README](README.md#get-it-running) lists the prerequisites. Then:
+The [README](README.md#building-from-source) lists the prerequisites. Then:
 
 ```bash
 npm install
