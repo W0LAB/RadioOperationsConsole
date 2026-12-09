@@ -34,8 +34,9 @@ or nets, use their **Export…** buttons instead.
 ## Updates
 
 The app checks for a new version shortly after it starts and once a day
-after that, except while you're working offline. When there's one, a banner
-says what's new, and **Update now** downloads and opens the installer:
+after that, except while you're working offline. When there's one, a popup
+says which version it is and what's new. **Ignore** puts it away until the
+next check; **Update now** downloads and opens the installer:
 
 - **Windows:** the installer runs, and the app closes so it can be updated.
 - **Linux .deb / .rpm:** the package opens in your software installer, which

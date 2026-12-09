@@ -15,7 +15,7 @@ import SettingsTab, { type SettingsSection } from "./components/tabs/SettingsTab
 import NetsTab from "./components/tabs/NetsTab";
 import type { ActivityPrefill } from "./components/operations/activityPrefill";
 import UpgradeBackupBanner from "./components/UpgradeBackupBanner";
-import UpdateBanner from "./components/UpdateBanner";
+import UpdateDialog from "./components/UpdateDialog";
 import type { Activity, EventRecord, Operator, Tab } from "./types";
 import { TABS } from "./types";
 import { todayIso } from "./utils";
@@ -209,7 +209,7 @@ export default function App() {
         onNewActivity={requestNewActivity}
       />
       <UpgradeBackupBanner />
-      <UpdateBanner />
+      <UpdateDialog />
       <div className="app-body">
         <NavRail
           current={currentTab}

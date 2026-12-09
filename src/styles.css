@@ -3186,18 +3186,35 @@ button.online-pill-working-offline:hover {
   user-select: text;
 }
 
-/* A newer release is available (UpdateBanner.tsx). */
-.update-banner {
-  align-items: flex-start;
+/* A newer release is available (UpdateDialog.tsx). */
+.update-dialog {
+  width: min(560px, 90vw);
+  outline: none;
 }
 
-.update-banner progress {
-  vertical-align: middle;
-  width: 160px;
+.update-dialog p {
+  margin: 0;
+}
+
+.update-progress {
+  display: block;
+  width: 100%;
+  margin: 10px 0 4px;
+}
+
+.update-notes-heading {
+  margin: 4px 0 -6px;
+}
+
+.update-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .update-notes {
-  max-height: 240px;
+  max-height: 260px;
   overflow: auto;
   margin: 8px 0 0 0;
   padding: 8px 10px;

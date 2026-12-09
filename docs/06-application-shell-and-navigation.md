@@ -128,6 +128,20 @@ rehearse a field deployment exactly as it will run.
 - **UX-026:** Turning working offline off MUST NOT itself make any request;
   online features resume the next time they are used or refresh.
 
+## Update notification
+
+- **UX-036:** When a check finds a newer release, the application MUST say so
+  in a popup over the window, not a bar: the new and current versions, the
+  release's notes, and two choices, **Ignore** and **Update now** (download
+  and open the installer). Escape MUST act as Ignore.
+- **UX-037:** Ignore MUST put the offer aside until the next check (the next
+  start, a day later, or *Check for updates* in Settings).
+- **UX-038:** The popup MUST NOT give a button focus when it appears, so a
+  key pressed mid-entry (Enter after a call sign) can't start an update.
+- **UX-039:** After Update now, the popup MUST stay up with the download's
+  progress, then say what opening the installer did, or why it failed with
+  **Try again**.
+
 ## Keyboard shortcuts
 
 Global shortcuts work from any tab. `UX-008` requires that shortcuts be

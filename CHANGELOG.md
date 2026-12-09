@@ -18,6 +18,9 @@ top. Each release's section here is also its description on the
   already run from a net don't change.
 
 **What works differently:**
+- A new version is now announced in a **popup** instead of a bar at the
+  top, with what's new and two choices: **Ignore** or **Update now**.
+  Pressing Enter while typing a call sign can't start an update by accident.
 - In the side bar, **Operations**, **Check-ins** and **Spotter Reports**
   now sit in a card headed by the activity they show. Click its name to go
   to Operations. The other nets open now are behind the number beside it

@@ -336,7 +336,7 @@ function AppVersion() {
       : update.kind === "current"
         ? "You have the newest version."
         : update.kind === "available"
-          ? `Version ${update.update.version} is available — see the banner at the top.`
+          ? `Version ${update.update.version} is available.`
           : update.kind === "error" && !update.update
             ? update.message
             : null;
