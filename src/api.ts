@@ -228,6 +228,9 @@ export const setNetListingRetired = (listing_id: string, retired: boolean, opera
 /** Deletes a retired net listing for good (NETL-012). */
 export const deleteNetListing = (listing_id: string, operator_id: string | null) =>
   invoke<void>("delete_net_listing", { listingId: listing_id, operatorId: operator_id });
+/** Deletes every net, in use and retired (NETL-013); returns how many. */
+export const deleteAllNetListings = (operator_id: string | null) =>
+  invoke<number>("delete_all_net_listings", { operatorId: operator_id });
 
 // Repeater directory (repeater-directory.md).
 export const listRepeaters = (retired = false) => invoke<Repeater[]>("list_repeaters", { retired });

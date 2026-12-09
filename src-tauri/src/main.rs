@@ -96,6 +96,7 @@ fn main() {
             commands::save_net_listing,
             commands::set_net_listing_retired,
             commands::delete_net_listing,
+            commands::delete_all_net_listings,
             commands::create_checkin,
             commands::list_checkins,
             commands::station_history,

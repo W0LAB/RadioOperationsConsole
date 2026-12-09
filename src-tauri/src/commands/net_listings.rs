@@ -69,3 +69,10 @@ pub fn delete_net_listing(state: State<AppState>, listing_id: String, operator_i
         .map_err(|e| e.to_string())?;
     Ok(())
 }
+
+/// Permanently deletes every listing, in use and retired, so a shared list
+/// can be imported in their place (NETL-013). Returns how many were deleted.
+#[tauri::command]
+pub fn delete_all_net_listings(state: State<AppState>, operator_id: Option<String>) -> Result<usize, String> {
+    state.repo.lock().unwrap().delete_all_net_listings(operator_id.as_deref())
+}

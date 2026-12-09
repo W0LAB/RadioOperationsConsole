@@ -9,6 +9,7 @@ vi.mock("../../api", () => ({
   saveNetListing: vi.fn(() => Promise.resolve("n9")),
   setNetListingRetired: vi.fn(() => Promise.resolve()),
   deleteNetListing: vi.fn(() => Promise.resolve()),
+  deleteAllNetListings: vi.fn(() => Promise.resolve(5)),
 }));
 
 import * as api from "../../api";
@@ -267,6 +268,33 @@ describe("NetsTab", () => {
       within(screen.getByRole("group", { name: "Delete Morning Net?" })).getByRole("button", { name: "Delete" })
     );
     expect(api.deleteNetListing).toHaveBeenCalledWith("wkd", "op1");
+  });
+
+  it("deletes every net, in use and retired, once confirmed (NETL-013)", async () => {
+    const user = userEvent.setup();
+    const old = listing({ id: "old", name: "Old Net", retired_at: "2026-01-01T00:00:00Z" });
+    vi.mocked(api.listNetListings).mockImplementation((retired = false) => Promise.resolve(retired ? [old] : LISTINGS));
+    renderTab();
+    await screen.findAllByText("Morning Net");
+    const total = LISTINGS.length + 1;
+
+    await user.click(screen.getByRole("button", { name: "Delete all nets…" }));
+    const confirm = screen.getByRole("group", { name: "Delete all nets?" });
+    expect(confirm).toHaveTextContent(`Delete all ${total} nets, 1 of them retired, for good?`);
+    expect(confirm).toHaveTextContent("export them first");
+    await user.click(within(confirm).getByRole("button", { name: "Cancel" }));
+    expect(api.deleteAllNetListings).not.toHaveBeenCalled();
+
+    vi.mocked(api.deleteAllNetListings).mockResolvedValueOnce(total);
+    await user.click(screen.getByRole("button", { name: "Delete all nets…" }));
+    vi.mocked(api.listNetListings).mockResolvedValue([]);
+    await user.click(
+      within(screen.getByRole("group", { name: "Delete all nets?" })).getByRole("button", { name: "Delete all" })
+    );
+    expect(api.deleteAllNetListings).toHaveBeenCalledWith("op1");
+    expect(await screen.findByText(`Deleted ${total} nets. Import a shared list to fill it again.`)).toBeInTheDocument();
+    // Nothing left to delete.
+    expect(screen.queryByRole("button", { name: "Delete all nets…" })).not.toBeInTheDocument();
   });
 
   it("edits a net listed under several days in one form", async () => {

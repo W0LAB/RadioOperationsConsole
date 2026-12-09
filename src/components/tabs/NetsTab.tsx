@@ -86,6 +86,9 @@ export default function NetsTab({ operators, selectedOperatorId, onStartActivity
   const [showRetired, setShowRetired] = useState(false);
   // The listing whose Delete is waiting to be confirmed (NETL-012).
   const [deleting, setDeleting] = useState<string | null>(null);
+  // Delete all nets, waiting to be confirmed (NETL-013), and what it did.
+  const [deletingAll, setDeletingAll] = useState(false);
+  const [deletedAll, setDeletedAll] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Rows with their details open, by day and net.
   const [openRows, setOpenRows] = useState<Set<string>>(new Set());
@@ -193,6 +196,18 @@ export default function NetsTab({ operators, selectedOperatorId, onStartActivity
     setDeleting(null);
     try {
       await api.deleteNetListing(l.id, selectedOperatorId);
+      refresh();
+    } catch (e) {
+      setError(String(e));
+    }
+  }
+
+  async function removeAll() {
+    setError(null);
+    setDeletingAll(false);
+    try {
+      setDeletedAll(await api.deleteAllNetListings(selectedOperatorId));
+      setEditing(null);
       refresh();
     } catch (e) {
       setError(String(e));
@@ -604,7 +619,49 @@ export default function NetsTab({ operators, selectedOperatorId, onStartActivity
             ))}
         </>
       )}
-      <ShareListControls kind="nets" selectedOperatorId={selectedOperatorId} onImported={refresh} />
+      <ShareListControls
+        kind="nets"
+        selectedOperatorId={selectedOperatorId}
+        onImported={() => {
+          setDeletedAll(null);
+          refresh();
+        }}
+        actions={
+          listings.length + retired.length > 0 && (
+            <button
+              className="link-button danger-link"
+              onClick={() => {
+                setDeletedAll(null);
+                setDeletingAll(true);
+              }}
+              title="Delete every net, to start afresh or import a shared list in their place"
+            >
+              Delete all nets…
+            </button>
+          )
+        }
+      >
+        {deletingAll && (
+          <div className="net-delete-confirm" role="group" aria-label="Delete all nets?">
+            <span>
+              Delete all {listings.length + retired.length} net{listings.length + retired.length === 1 ? "" : "s"}
+              {retired.length > 0 && `, ${retired.length} of them retired,`} for good? Activities started from them
+              don't change. To keep a copy, export them first.
+            </span>
+            <div className="inline-form">
+              <button className="danger" onClick={removeAll}>
+                Delete all
+              </button>
+              <button onClick={() => setDeletingAll(false)}>Cancel</button>
+            </div>
+          </div>
+        )}
+        {deletedAll != null && (
+          <p className="qrz-status qrz-status-found">
+            Deleted {deletedAll} net{deletedAll === 1 ? "" : "s"}. Import a shared list to fill it again.
+          </p>
+        )}
+      </ShareListControls>
     </div>
   );
 }

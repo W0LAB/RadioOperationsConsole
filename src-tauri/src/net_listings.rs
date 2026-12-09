@@ -355,6 +355,27 @@ impl Repository {
         Ok(l.details)
     }
 
+    /// Permanently deletes every listing, in use and retired, with their
+    /// sessions, so a shared list can be imported in their place (NETL-013).
+    /// Each is recorded in the history as deleted, like one deleted by hand,
+    /// and all of it happens or none does. Activities started from them keep
+    /// their own copies. Returns how many were deleted.
+    pub fn delete_all_net_listings(&self, operator_id: Option<&str>) -> Result<usize, String> {
+        let err = |e: rusqlite::Error| e.to_string();
+        let tx = self.conn.unchecked_transaction().map_err(err)?;
+        let mut all = self.list_net_listings(false).map_err(err)?;
+        all.extend(self.list_net_listings(true).map_err(err)?);
+        for l in &all {
+            let data = serde_json::json!({ "before": l.details }).to_string();
+            self.create_audit_event("net_listing", &l.id, "delete", Some(&data), operator_id)
+                .map_err(|e| e.to_string())?;
+        }
+        self.conn.execute("DELETE FROM net_sessions", []).map_err(err)?;
+        self.conn.execute("DELETE FROM net_listings", []).map_err(err)?;
+        tx.commit().map_err(err)?;
+        Ok(all.len())
+    }
+
     /// Hides (or, with `retired` false, restores) a listing and so all its
     /// sessions (NETL-010, NETL-009).
     pub fn set_net_listing_retired(&self, id: &str, retired: bool) -> rusqlite::Result<()> {
@@ -498,6 +519,32 @@ mod tests {
         let left: i64 = r.conn.query_row("SELECT COUNT(*) FROM net_sessions", [], |x| x.get(0)).unwrap();
         assert_eq!(left, 0);
         assert!(r.delete_net_listing(&id).is_err());
+    }
+
+    #[test]
+    fn every_listing_can_be_deleted_at_once() {
+        // NETL-013
+        let r = repo();
+        assert_eq!(r.delete_all_net_listings(None).unwrap(), 0, "nothing to delete is fine");
+
+        let a = r.create_net_listing(&clean(tuesday_net()).unwrap()).unwrap();
+        let b = r.create_net_listing(&clean(NetListingDetails { name: "Sunday Net".into(), ..tuesday_net() }).unwrap()).unwrap();
+        r.set_net_listing_retired(&b, true).unwrap();
+
+        assert_eq!(r.delete_all_net_listings(None).unwrap(), 2, "in use and retired");
+        assert!(r.list_net_listings(false).unwrap().is_empty());
+        assert!(r.list_net_listings(true).unwrap().is_empty());
+        let sessions: i64 = r.conn.query_row("SELECT COUNT(*) FROM net_sessions", [], |x| x.get(0)).unwrap();
+        assert_eq!(sessions, 0);
+        let deleted: i64 = r
+            .conn
+            .query_row(
+                "SELECT COUNT(*) FROM audit_events WHERE entity_type = 'net_listing' AND action = 'delete' AND entity_id IN (?1, ?2)",
+                params![a, b],
+                |x| x.get(0),
+            )
+            .unwrap();
+        assert_eq!(deleted, 2, "each recorded in the history");
     }
 
     #[test]

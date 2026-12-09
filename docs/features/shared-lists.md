@@ -69,8 +69,15 @@ but for one list at a time, and an import only ever adds.
   America/Chicago.") so the operator can correct them afterward
   (`NETL-041`).
 
+## Replacing a list
+
+- **SHARE-020:** Since an import only adds (`SHARE-013`), an operator who
+  wants someone else's net list in place of their own deletes all their nets
+  first (`NETL-013`) and then imports it.
+
 ## Not in scope
 
 - Other programs' formats (CHIRP and the like).
-- Updating or removing entries from an import.
+- Updating or removing entries from an import. Replacing all nets is two
+  steps instead (`SHARE-020`).
 - One file holding both repeaters and nets.

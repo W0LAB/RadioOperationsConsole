@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import * as api from "../api";
 import type { ListKind } from "../api";
@@ -42,10 +42,16 @@ export default function ShareListControls({
   kind,
   selectedOperatorId,
   onImported,
+  actions,
+  children,
 }: {
   kind: ListKind;
   selectedOperatorId: string | null;
   onImported: () => void;
+  /** More buttons for the list, beside Export and Import. */
+  actions?: ReactNode;
+  /** Shown under the buttons (a confirmation, say). */
+  children?: ReactNode;
 }) {
   const w = WORDS[kind];
   const filters = [{ name: `Radio Operations Console ${w.list}`, extensions: ["db"] }];
@@ -101,7 +107,9 @@ export default function ShareListControls({
         <button className="link-button" onClick={chooseImport} disabled={busy} title={`Add ${w.many} from a shared file`}>
           Import {w.many}…
         </button>
+        {actions}
       </div>
+      {children}
       {pending && (
         <div className="inline-form confirm-row">
           <span>

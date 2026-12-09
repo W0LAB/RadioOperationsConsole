@@ -6,6 +6,13 @@ top. Each release's section here is also its description on the
 
 ## [Unreleased]
 
+**New:**
+- **Delete all nets…**, below the list in **Nets** beside Export and
+  Import, clears every net, in use and retired, after a confirmation. To
+  take on someone's shared net list in place of your own, delete all and
+  then import theirs. Export first if you might want yours back. Activities
+  already run from a net don't change.
+
 **What works differently:**
 - A started **APRS** feed now keeps running while you work in other tabs,
   and everything heard meanwhile is there when you come back. A pulsing dot

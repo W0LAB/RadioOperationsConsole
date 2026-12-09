@@ -109,6 +109,13 @@ written in, and the app works out when each meeting falls here.
   its details or from the retired list, once the operator confirms ("Delete
   “Tuesday Night Net” for good?"). Activities started from it MUST NOT
   change, and the history MUST keep showing its name.
+- **NETL-013:** The operator MAY delete every listing at once, in use and
+  retired, with "Delete all nets…" beside Export and Import, to start afresh
+  or to replace their list with a shared one (`SHARE-020`). It MUST first say
+  how many it deletes, how many of those are retired, and that exporting
+  first keeps a copy, and wait for a confirmation. As for one (`NETL-012`),
+  activities started from them MUST NOT change, and each MUST be recorded in
+  the history as deleted. It is all or nothing.
 
 ## Time zones
 
