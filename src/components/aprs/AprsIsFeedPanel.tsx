@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { listen } from "@tauri-apps/api/event";
-import * as api from "../../api";
-import type { AprsIsPacket } from "../../types";
+import { startAprsFeed, stopAprsFeed, useAprsFeed } from "../../aprsFeed";
 import { formatCoords } from "../../geo";
 import LocationPicker from "../LocationPicker";
 import AprsIsMap from "./AprsIsMap";
@@ -106,10 +104,6 @@ function StationRow({
   );
 }
 
-const ROLLING_WINDOW_MS = 30 * 60 * 1000;
-const MAX_PACKETS = 500;
-const PRUNE_INTERVAL_MS = 30_000;
-
 const AREA_STORAGE_KEY = "roc-aprs-is-area";
 
 interface SavedArea {
@@ -120,7 +114,8 @@ interface SavedArea {
 }
 
 // The chosen area/radius survives tab switches and restarts (this panel
-// unmounts whenever another tab is opened). Best-effort: storage can be
+// unmounts whenever another tab is opened; the feed itself carries on in
+// aprsFeed.ts). Best-effort: storage can be
 // unavailable, in which case it just behaves as it did before.
 function loadSavedArea(): SavedArea | null {
   try {
@@ -148,11 +143,6 @@ function loadSavedArea(): SavedArea | null {
   }
 }
 
-function withinWindow(packet: AprsIsPacket, cutoffMs: number): boolean {
-  const t = Date.parse(packet.received_at);
-  return Number.isNaN(t) || t >= cutoffMs;
-}
-
 export default function AprsIsFeedPanel({ loginCallSign }: Props) {
   const [saved] = useState(loadSavedArea);
   const [areaLat, setAreaLat] = useState<number | null>(saved?.lat ?? null);
@@ -160,10 +150,7 @@ export default function AprsIsFeedPanel({ loginCallSign }: Props) {
   const [areaLabel, setAreaLabel] = useState(saved?.label ?? "");
   const [radiusKm, setRadiusKm] = useState(saved?.radiusKm ?? RADIUS_OPTIONS[1].km);
   const [showPicker, setShowPicker] = useState(false);
-  const [streaming, setStreaming] = useState(false);
-  const [starting, setStarting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [packets, setPackets] = useState<AprsIsPacket[]>([]);
+  const { streaming, starting, error, packets } = useAprsFeed();
   const [editingArea, setEditingArea] = useState(false);
   const [selectedCall, setSelectedCall] = useState<string | null>(null);
   const [showRaw, setShowRaw] = useState(false);
@@ -181,83 +168,9 @@ export default function AprsIsFeedPanel({ loginCallSign }: Props) {
     }
   }, [areaLat, areaLon, areaLabel, radiusKm]);
 
-  // Listen for the whole lifetime of this panel, not just while `streaming`
-  // is true — the backend can start emitting packets the instant the login
-  // handshake succeeds, and Tauri doesn't queue events for a listener that
-  // registers even slightly late, so gating this on `streaming` (set only
-  // after the start command's round-trip returns) would silently drop
-  // whatever arrives in that window. Also covers the connection ending on
-  // its own (rejected login, server dropped us, ...) — without that, a dead
-  // connection would just leave the UI saying "Streaming" forever with
-  // nothing coming in and no indication why.
-  useEffect(() => {
-    const unlistens: (() => void)[] = [];
-    let cancelled = false;
-
-    listen<AprsIsPacket>("aprs-is-packet", (event) => {
-      setPackets((prev) => {
-        const next = [event.payload, ...prev];
-        return next.length > MAX_PACKETS ? next.slice(0, MAX_PACKETS) : next;
-      });
-    }).then((fn) => {
-      if (cancelled) fn();
-      else unlistens.push(fn);
-    });
-
-    listen<string>("aprs-is-stream-ended", (event) => {
-      setStreaming(false);
-      setError(event.payload);
-    }).then((fn) => {
-      if (cancelled) fn();
-      else unlistens.push(fn);
-    });
-
-    return () => {
-      cancelled = true;
-      unlistens.forEach((fn) => fn());
-    };
-  }, []);
-
-  // Keeps the feed a rolling 30-minute window even when no new packet has
-  // arrived recently to trigger a trim on its own.
-  useEffect(() => {
-    const id = setInterval(() => {
-      const cutoff = Date.now() - ROLLING_WINDOW_MS;
-      setPackets((prev) => prev.filter((p) => withinWindow(p, cutoff)));
-    }, PRUNE_INTERVAL_MS);
-    return () => clearInterval(id);
-  }, []);
-
-  // Don't leave a connection running in the background if this tab is
-  // navigated away from (which unmounts this panel).
-  useEffect(() => {
-    return () => {
-      api.stopAprsIsStream().catch(() => {});
-    };
-  }, []);
-
-  async function handleStart() {
+  function handleStart() {
     if (areaLat == null || areaLon == null) return;
-    setStarting(true);
-    setError(null);
-    try {
-      await api.startAprsIsStream(loginCallSign, areaLat, areaLon, radiusKm);
-      setPackets([]);
-      setStreaming(true);
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setStarting(false);
-    }
-  }
-
-  async function handleStop() {
-    setStreaming(false);
-    try {
-      await api.stopAprsIsStream();
-    } catch {
-      // Best-effort — nothing useful to show the user for a stop failing.
-    }
+    startAprsFeed(loginCallSign, areaLat, areaLon, radiusKm);
   }
 
   const stations = stationsFrom(packets, hasArea ? { lat: areaLat as number, lon: areaLon as number } : null);
@@ -304,7 +217,7 @@ export default function AprsIsFeedPanel({ loginCallSign }: Props) {
                 {starting ? "Connecting…" : "Start"}
               </button>
             ) : (
-              <button onClick={handleStop}>Stop</button>
+              <button onClick={stopAprsFeed}>Stop</button>
             ))}
           {hasArea && !editingArea && !streaming && (
             <button className="link-button" onClick={() => setEditingArea(true)}>
@@ -317,7 +230,7 @@ export default function AprsIsFeedPanel({ loginCallSign }: Props) {
         {loginCallSign ? (
           <>
             Live APRS-IS traffic within the area, received as <strong>{loginCallSign}</strong> (read-only). It shows the
-            last 30 minutes; nothing is kept.
+            last 30 minutes; nothing is kept. It keeps running in other tabs until you stop it.
           </>
         ) : (
           "Set a call sign on the default operator to connect — APRS-IS servers turn away made-up ones."

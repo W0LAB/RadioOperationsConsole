@@ -4,6 +4,7 @@ import { TAB_ICONS } from "../tabIcons";
 import { activityRow, recordText } from "../activityList";
 import { isOngoing } from "../activityTypes";
 import { useMinuteClock } from "../hooks/useMinuteClock";
+import { useAprsFeed } from "../aprsFeed";
 import ActivityTypeIcon from "./ActivityTypeIcon";
 import { ChevronsLeft, ChevronsRight, ListChecks } from "lucide-react";
 
@@ -102,6 +103,8 @@ export default function NavRail({
   // Ticks each minute, so a net turns amber when its time comes.
   const now = useMinuteClock();
   const listed = railActivities(activities, selectedActivityId);
+  // A feed running while another tab is open is marked on its tab (APRSIS-033).
+  const aprsLive = useAprsFeed().streaming;
   const [width, setWidth] = useState(loadWidth);
   const [collapsed, setCollapsed] = useState(loadCollapsed);
   const toggleCollapsed = () => {
@@ -150,16 +153,20 @@ export default function NavRail({
           {TABS.map((t) => {
             const Icon = TAB_ICONS[t];
             const selected = t === current && !(t === "Operations" && activityListOpen);
+            const live = t === "APRS" && aprsLive;
+            const name = (labels[t] ?? t) + (live ? " — feed live" : "");
             return (
               <li key={t}>
                 <button
                   className={"tab-button" + (selected ? " selected" : "")}
                   aria-current={selected ? "page" : undefined}
                   onClick={() => onSelect(t)}
-                  {...named(labels[t] ?? t)}
+                  {...named(name)}
+                  {...(live && !collapsed ? { title: "APRS-IS feed is live" } : {})}
                 >
                   <Icon className="tab-icon" />
                   <span className="tab-label">{labels[t] ?? t}</span>
+                  {live && <span className="aprs-live-dot nav-live-dot" aria-hidden />}
                 </button>
                 {t === "Operations" && !collapsed && listed.length > 0 && (
                   <ul className="activity-list nav-activities" aria-label="Open activities">

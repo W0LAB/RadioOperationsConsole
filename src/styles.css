@@ -328,6 +328,23 @@ select:disabled {
   padding: 7px 0;
 }
 
+/* A live APRS feed, marked on its tab while another tab is open. */
+.nav-live-dot {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.nav-rail-wrap.collapsed .tab-button {
+  position: relative;
+}
+
+.nav-rail-wrap.collapsed .nav-live-dot {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  margin: 0;
+}
+
 .nav-rail-wrap.collapsed .nav-tabs > li.nav-all-activities {
   flex-direction: column;
   align-items: stretch;

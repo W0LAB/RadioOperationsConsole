@@ -9,8 +9,11 @@ import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import { getSettings } from "./api";
 import { initWorkOffline } from "./workOffline";
+import { initAprsFeed } from "./aprsFeed";
 
 applyThemeMode(getThemeMode());
+// The APRS feed outlives its tab, so it listens from the start (APRSIS-031).
+initAprsFeed();
 applyTypography();
 
 // No browser autofill: the webview would otherwise offer whatever was typed

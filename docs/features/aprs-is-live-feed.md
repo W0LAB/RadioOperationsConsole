@@ -170,13 +170,24 @@ than discovering it mid-implementation:
 
 - **APRSIS-030:** The operator MUST be able to stop a running feed
   explicitly at any time.
-- **APRSIS-031:** Navigating away from the feed (closing the view it's
-  shown in) MUST stop the underlying connection automatically, so no
-  connection keeps running unattended in the background once its display
-  is gone.
+- **APRSIS-031:** A running feed MUST keep running, and keep what it has
+  received, while the operator works in other tabs: navigating away from
+  the APRS tab MUST NOT stop the connection or clear the feed, and coming
+  back MUST show everything received in the meantime. The feed stops only
+  when the operator stops it (`APRSIS-030`), starts another (`APRSIS-032`),
+  goes to work offline (`UX-023`), the connection ends on its own
+  (`APRSIS-014`), or the application closes. (Earlier versions stopped the
+  feed on leaving the tab; operators wanted to watch an area while logging
+  check-ins or reports.)
 - **APRSIS-032:** Starting a new feed while one is already running MUST
   replace it (stopping the old connection) rather than running multiple
   connections concurrently.
+- **APRSIS-033:** While a feed is running, the APRS tab in the side bar
+  MUST show that it is live (a pulsing dot, also named for screen readers
+  and when the side bar is collapsed to its icons), so a feed left running
+  from another tab is never out of sight.
+- **APRSIS-034:** Going to work offline stops the feed (`UX-023`); its
+  status MUST then show stopped, with the reason, as for `APRSIS-014`.
 
 ## Explicit non-goals for this slice
 
@@ -238,8 +249,11 @@ Scenario: Stopping and restarting
   Then the previous connection is stopped
   And only the new area's traffic is received going forward
 
-Scenario: Leaving the feed view stops it
+Scenario: The feed keeps running in other tabs
   Given a feed is running
-  When the operator navigates away from the view showing it
-  Then the underlying APRS-IS connection is closed automatically
+  When the operator opens another tab
+  Then the APRS-IS connection stays open and packets keep being collected
+  And the APRS tab in the side bar shows the feed is live
+  When the operator returns to the APRS tab
+  Then the stations and packets heard in the meantime are shown
 ```

@@ -6,6 +6,16 @@ top. Each release's section here is also its description on the
 
 ## [Unreleased]
 
+**What works differently:**
+- A started **APRS** feed now keeps running while you work in other tabs,
+  and everything heard meanwhile is there when you come back. A pulsing dot
+  on the APRS tab shows it's live. It stops when you click **Stop**, start
+  another area, or go to work offline.
+
+**Fixed:**
+- Going to work offline while an APRS feed was running now shows it as
+  stopped, instead of still saying Live.
+
 ## [2.11.1] - 2026-11-17
 
 **What works differently:**
