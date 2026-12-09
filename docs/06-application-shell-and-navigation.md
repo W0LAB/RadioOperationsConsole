@@ -30,8 +30,9 @@ Activity types may hide, deemphasize, or badge tabs. The order and meaning of co
 
 The tabs are listed down the left side rather than across the top: ten
 tabs fit without wrapping, there's room for more, and the content starts at
-the top of the window. Under Operations, the side bar lists the nets open
-now, so they stay in sight from every tab. **All activities**, above the
+the top of the window. The three tabs that show the focused activity
+(Operations, Check-ins, Spotter Reports) sit together in a card headed by
+that activity, so it's plain which tabs are about it and which aren't. **All activities**, above the
 tabs, opens the full list (`UX-OPS-001`, `UX-OPS-015`–`017`) in place of the Operations tab.
 
 - **UX-030:** The tabs MUST be listed down a side bar on the left (about
@@ -48,14 +49,20 @@ tabs, opens the full list (`UX-OPS-001`, `UX-OPS-015`–`017`) in place of the O
 - **UX-035:** A button at the foot of the side bar MUST collapse it to its
   icons (about 52px), for more room on tabs like Weather and Nets, and
   expand it again. Collapsed, each icon MUST be named on hovering and to
-  screen readers (`UX-007`), and the open nets and the resizing edge are
-  hidden. The choice MUST be remembered on this computer.
-- **UX-031:** Under Operations, the side bar MUST list each net open now
-  (not station logs), latest started first, and the focused activity if it
-  isn't one of them, each with its type icon, name, and, small, its state and
-  count of records; the focused one MUST be marked. Choosing one MUST focus
-  it, staying on Operations, Check-ins, or Spotter Reports, and going to
-  Operations from any other tab.
+  screen readers (`UX-007`), and the card's names, Switch, and the
+  resizing edge are hidden; the card keeps its edge, headed by the
+  activity's icon. The choice MUST be remembered on this computer.
+- **UX-031:** Operations, Check-ins and Spotter Reports MUST sit together
+  in a card headed by the focused activity: its type icon, name, and, small,
+  its state and count of records. Choosing the head MUST go to Operations.
+  With none focused, the head MUST say so and open **All activities**.
+  Beside the head, **Switch** MUST say how many other nets are open now (not
+  station logs), marked green when any is on the air, and open them in the
+  card, latest started first, each as the head shows one. Choosing one MUST
+  focus it, staying on Operations, Check-ins, or Spotter Reports, and going
+  to Operations from any other tab. (Earlier, the open nets were listed under
+  Operations; that left the focused one looking like part of Operations
+  alone, though all three tabs show it.)
 - **UX-032:** **All activities**, at the top of the side bar and set apart
   from the tabs (not one of them, so it takes no Ctrl+number), MUST show the Activities list in place of
   the Operations tab, marked in the side bar while it shows; choosing an

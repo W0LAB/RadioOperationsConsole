@@ -14,6 +14,10 @@ top. Each release's section here is also its description on the
   already run from a net don't change.
 
 **What works differently:**
+- In the side bar, **Operations**, **Check-ins** and **Spotter Reports**
+  now sit in a card headed by the activity they show. Click its name to go
+  to Operations. The other nets open now are behind the number beside it
+  (green when one is on the air); pick one to switch to it.
 - A started **APRS** feed now keeps running while you work in other tabs,
   and everything heard meanwhile is there when you come back. A pulsing dot
   on the APRS tab shows it's live. It stops when you click **Stop**, start

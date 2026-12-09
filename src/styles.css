@@ -438,14 +438,134 @@ select:disabled {
   }
 }
 
-/* Open nets under Operations, indented to its label. */
+/* The activity card (UX-031): the focused activity heads it, and the tabs
+   that show it (Operations, Check-ins, Spotter Reports) sit inside, so it's
+   plain which tabs are about it. Switch opens the other nets open now. */
+/* Widened by its padding and edge, so the icons inside line up with the
+   tabs below it. */
+.nav-tabs > li.nav-activity-card {
+  margin: 0 -4px 6px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.nav-card-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 3px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-card-focus {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+}
+
+.nav-card-focus:hover {
+  background: var(--bg-input);
+}
+
+.nav-card-focus .activity-type-icon {
+  margin-right: 0;
+}
+
+.nav-card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nav-card-text .activity-row-detail {
+  padding-left: 0;
+}
+
+.nav-card-none {
+  color: var(--text-dim);
+}
+
+.nav-card-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-color: transparent;
+  background: none;
+  color: var(--text-dim);
+  font-size: calc(12px * var(--font-scale));
+}
+
+.nav-card-switch:hover,
+.nav-card-switch[aria-expanded="true"] {
+  background: var(--bg-input);
+  color: var(--text);
+}
+
+.nav-card-switch svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Another net is open now. */
+.nav-card-open-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nav-card-tabs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-card-tabs > li + li {
+  margin-top: 2px;
+}
+
+/* The other open nets, opened from Switch, between the head and the tabs. */
 .nav-tabs .nav-activities {
-  margin: 2px 0 6px 14px;
+  margin: 0 0 3px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
   font-size: calc(12px * var(--font-scale));
 }
 
 .nav-activities .activity-row {
-  padding: 3px 6px;
+  padding: 3px 8px;
+}
+
+.nav-activities .activity-row-title {
+  font-weight: normal;
+}
+
+/* Collapsed: the card keeps its edge round three icons, under the activity's own. */
+.nav-rail-wrap.collapsed .nav-tabs > li.nav-activity-card {
+  margin: 0 0 6px;
+  padding: 2px;
+}
+
+.nav-rail-wrap.collapsed .nav-card-focus {
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.nav-rail-wrap.collapsed .nav-card-text {
+  display: none;
 }
 
 .tab-icon {
