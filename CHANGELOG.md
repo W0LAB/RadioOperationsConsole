@@ -6,11 +6,13 @@ top. Each release's section here is also its description on the
 
 ## [Unreleased]
 
+## [2.11.2] - 2026-12-09
+
 **New:**
 - A **User Manual**: how to run a net, SKYWARN, station logs, range checks,
   relays, events, forms and more. Download it as a PDF from each release
   (US Letter or A4) to print or keep offline, or
-  [read it online](docs/guide/README.md).
+  [read it online](https://github.com/W0LAB/RadioOperationsConsole/blob/main/docs/guide/README.md).
 - **Delete all nets…**, below the list in **Nets** beside Export and
   Import, clears every net, in use and retired, after a confirmation. To
   take on someone's shared net list in place of your own, delete all and
@@ -888,7 +890,8 @@ This version updates the database: once it's run, 2.6.0 can't open the data.
 
 The first release.
 
-[Unreleased]: https://github.com/W0LAB/RadioOperationsConsole/compare/v2.11.1...HEAD
+[Unreleased]: https://github.com/W0LAB/RadioOperationsConsole/compare/v2.11.2...HEAD
+[2.11.2]: https://github.com/W0LAB/RadioOperationsConsole/compare/v2.11.1...v2.11.2
 [2.11.1]: https://github.com/W0LAB/RadioOperationsConsole/compare/v2.11.0...v2.11.1
 [2.11.0]: https://github.com/W0LAB/RadioOperationsConsole/compare/v2.10.2...v2.11.0
 [2.10.2]: https://github.com/W0LAB/RadioOperationsConsole/compare/v2.10.1...v2.10.2

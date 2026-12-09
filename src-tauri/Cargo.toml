@@ -1,6 +1,6 @@
 [package]
 name = "radio_ops_console"
-version = "2.11.1"
+version = "2.11.2"
 edition = "2021"
 rust-version = "1.88"
 authors = ["W0LAB"]
