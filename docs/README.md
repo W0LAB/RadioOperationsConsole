@@ -3,7 +3,7 @@
 The app is built from a vendor-neutral product and engineering
 specification, kept in this folder. It's for contributors: what the app
 should do and why, one document per area. If you just want to use the app,
-see the [main README](../README.md).
+see the [user guide](guide/README.md).
 
 The specification is a guide, not a contract: it records decisions so they
 stay consistent, and it changes along with the app.

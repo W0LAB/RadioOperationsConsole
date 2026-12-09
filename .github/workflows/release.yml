@@ -120,6 +120,7 @@ jobs:
             - **Linux:** `.deb` (Debian/Ubuntu), `.rpm` (Fedora/RHEL), or `.AppImage` (runs on most distributions)
             - **Windows:** `.msi` or the `.exe` (NSIS) installer
             - **macOS:** `.dmg` (one universal build, works on Apple Silicon and Intel)
+            - **User manual:** `Radio-Operations-Console-User-Manual.pdf` (US Letter) or `-A4.pdf`, to print or keep offline
 
             Windows, Linux, and macOS builds come from the same source. Windows installers are not code-signed,
             so Windows may warn ("Unknown publisher" / SmartScreen) before you can run one; macOS is not
@@ -128,3 +129,15 @@ jobs:
             build.
           releaseDraft: true
           prerelease: false
+
+  # The PDF user manual, attached to the draft release once the installers
+  # job has created it (a dry run from the Actions tab keeps it as a run
+  # artifact only).
+  manual:
+    needs: release
+    permissions:
+      contents: write
+    name: User manual
+    uses: ./.github/workflows/reusable-manual.yml
+    with:
+      release-tag: ${{ github.ref_type == 'tag' && github.ref_name || '' }}

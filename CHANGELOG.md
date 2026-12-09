@@ -7,6 +7,10 @@ top. Each release's section here is also its description on the
 ## [Unreleased]
 
 **New:**
+- A **User Manual**: how to run a net, SKYWARN, station logs, range checks,
+  relays, events, forms and more. Download it as a PDF from each release
+  (US Letter or A4) to print or keep offline, or
+  [read it online](docs/guide/README.md).
 - **Delete all nets…**, below the list in **Nets** beside Export and
   Import, clears every net, in use and retired, after a confirmation. To
   take on someone's shared net list in place of your own, delete all and

@@ -1,0 +1,4 @@
+# Builds the PDF user manual (scripts/manual/build_manual.py).
+# WeasyPrint also needs Pango from the system (libpango-1.0-0, libpangoft2-1.0-0).
+markdown==3.7
+weasyprint==63.1

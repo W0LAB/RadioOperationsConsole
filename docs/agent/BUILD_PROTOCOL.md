@@ -24,7 +24,8 @@ Work on one bounded vertical slice at a time. A typical slice includes:
 4. Application command/API boundary
 5. User interface behavior
 6. Error, empty, loading, and offline states
-7. Documentation and traceability update
+7. Documentation and traceability update, including the user guide
+   (`docs/guide/`) when what the user sees or does changes
 
 Do not implement an entire feature area in one undifferentiated change.
 
@@ -74,6 +75,7 @@ A task is complete only when:
 - Schema migrations include upgrade and rollback-by-restore tests when applicable.
 - No secrets or sensitive values appear in logs, fixtures, or diagnostics.
 - Deviations from the specification are documented rather than silently accepted.
+- The user guide (`docs/guide/`) matches any changed behavior, and its tests pass.
 
 ## Stop conditions
 

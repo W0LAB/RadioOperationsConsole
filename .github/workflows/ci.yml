@@ -18,3 +18,9 @@ jobs:
   test:
     name: Test suite
     uses: ./.github/workflows/reusable-test.yml
+
+  # The PDF user manual, so a change to docs/guide/ can be read on paper:
+  # download it from the run's Artifacts.
+  manual:
+    name: User manual
+    uses: ./.github/workflows/reusable-manual.yml

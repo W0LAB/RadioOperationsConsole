@@ -6,6 +6,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/W0LAB/RadioOperationsConsole?label=download)](../../releases/latest) ![Linux · Windows · macOS](https://img.shields.io/badge/runs_on-Linux%20·%20Windows%20·%20macOS-informational) [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
+**[📘 User Manual (PDF)](https://github.com/W0LAB/RadioOperationsConsole/releases/latest/download/Radio-Operations-Console-User-Manual.pdf)** · [A4](https://github.com/W0LAB/RadioOperationsConsole/releases/latest/download/Radio-Operations-Console-User-Manual-A4.pdf) · [Read online](docs/guide/README.md)
+
 </div>
 
 ![Taking check-ins during a SKYWARN activation](docs/images/check-ins.png)
@@ -48,6 +50,10 @@ Get the installer for your computer from the **[latest release](../../releases/l
 The installers aren't code-signed, so Windows and macOS warn about an unknown developer. On macOS, right-click the app and choose **Open**. Once installed, the app tells you when an update is out and installs it for you.
 
 ## First run
+
+New to it? The **[User Manual (PDF)](https://github.com/W0LAB/RadioOperationsConsole/releases/latest/download/Radio-Operations-Console-User-Manual.pdf)** walks through running a net,
+SKYWARN, relays, forms and more. Print it or keep it on your laptop for the
+field ([A4 paper](https://github.com/W0LAB/RadioOperationsConsole/releases/latest/download/Radio-Operations-Console-User-Manual-A4.pdf)), or [read it online](docs/guide/README.md).
 
 1. On **Operations**, follow the *Getting started* checklist and add yourself as an operator (name and call sign).
 2. While you're online, download the FCC call-sign data (**Settings → Offline data**) so call signs fill in in the field.

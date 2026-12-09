@@ -44,6 +44,43 @@ The frontend is React and TypeScript in `src/`. The backend is Rust in
   field, what can be deleted) is enforced in Rust, not only in the form.
 - **Note it in [CHANGELOG.md](CHANGELOG.md)** under *Unreleased*, written for
   the people who use the app.
+- **Update the [user guide](docs/guide/README.md)** in the same change when
+  what people see or do changes. See below.
+
+## Keep the user guide current
+
+The [user guide](docs/guide/README.md) teaches people to use the app, one
+page per job. It's only useful while it matches the app, so it changes in the
+same commit as the code:
+
+- **A feature added:** add it to the page for that job, or a new page linked
+  from the guide's contents. A new tab gets a row in the contents' tab table,
+  and a new activity type a row in *Running a net*.
+- **A feature changed:** fix the steps, button names and screenshots that no
+  longer match.
+- **A feature removed:** take it out of the guide.
+
+Write for an everyday ham, not a developer: what to click and why, in plain
+words, using the names on the screen. Keep each page short; the
+[specification](docs/README.md) holds the detail.
+
+`src/userGuide.test.ts` fails when a tab or activity type has no place in the
+guide, or a guide link or image is broken. It can't tell whether the words
+are still true, so read the pages your change touches.
+
+The same pages become the **PDF user manual** attached to every release:
+chapters in the order of the guide's contents, with a contents page and page
+numbers. Nothing extra to maintain; just list a new page in the contents. To
+see the PDF yourself (needs Python and Pango, `libpango-1.0-0` on
+Debian/Ubuntu):
+
+```bash
+pip install -r scripts/manual/requirements.txt
+python scripts/manual/build_manual.py   # add --paper a4 for A4
+```
+
+It's written to `dist-manual/`. CI builds it on every push, so a pull
+request's checks have the PDF under *Artifacts*.
 
 ## Tests
 
@@ -62,7 +99,9 @@ request; all must pass.
 
 ## Releasing (maintainers)
 
-1. Make sure `main` is green in CI.
+1. Make sure `main` is green in CI, and that the
+   [user guide](docs/guide/README.md) covers everything under *Unreleased* in
+   the changelog.
 2. In [CHANGELOG.md](CHANGELOG.md), rename `## [Unreleased]` to
    `## [X.Y.Z] - YYYY-MM-DD`, start a new empty `## [Unreleased]` above it,
    and update the compare links at the bottom.

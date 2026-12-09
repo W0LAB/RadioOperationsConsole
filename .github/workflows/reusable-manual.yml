@@ -1,0 +1,61 @@
+name: User manual
+
+# Builds the PDF user manual from docs/guide/ (scripts/manual/build_manual.py),
+# in US Letter and A4. Called by ci.yml, where the PDFs are kept as a run
+# artifact so a change to the guide can be checked on paper, and by
+# release.yml, which also attaches them to the release (given `release-tag`).
+on:
+  workflow_call:
+    inputs:
+      release-tag:
+        description: Attach the PDFs to the release with this tag (empty for none).
+        type: string
+        default: ""
+
+jobs:
+  manual:
+    name: Build the PDF manual
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pango and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core fonts-noto-color-emoji
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/manual/requirements.txt
+
+      # Only for the app's font (Atkinson Hyperlegible) from @fontsource.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts
+          pip install -r scripts/manual/requirements.txt
+
+      - name: Build
+        run: |
+          python scripts/manual/build_manual.py
+          python scripts/manual/build_manual.py --paper a4
+
+      - name: Keep as a run artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: user-manual
+          path: dist-manual/*.pdf
+
+      - name: Attach to the release
+        if: inputs.release-tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.release-tag }}" dist-manual/*.pdf --clobber
